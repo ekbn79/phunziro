@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Phunziro study quizzes</title>
+<meta name="claude:search" content="A free revision quiz site for school learners. Pick a subject, such as Malawi geography, Malawi history, Mathematics, Biology or Physical Science, and answer multiple-choice questions with explanations, or sit a timed mock test. Includes Cambridge IGCSE and Checkpoint practice. A purple jacaranda tree, a brick school and a chalkboard.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="description" content="Free study quizzes for school learners: Malawi geography and history, Cambridge IGCSE and Checkpoint practice."><meta name="theme-color" content="#4a3a94">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Baloo+2:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17132b);--ink:light-dark(#1d1738,#f1edff);--dim:light-dark(#5b5478,#b9b1d8);--line:light-dark(#d9d3ee,#3c3463);--soft:light-dark(#f1eefb,#241d42);--jac:#4a3a94;--jac2:#8f7fe0;--sun:#ffd15c;--earth:#c4623a;--ok:light-dark(#1f7a44,#7ddb9f);--no:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo 2","Trebuchet MS",sans-serif;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}h3{font-size:21px}
+p{margin:0;max-width:66ch}a{color:inherit}
+.band{padding:clamp(24px,4vw,48px) max(16px,calc(50vw - 580px))}
+header{background:var(--jac);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px max(16px,calc(50vw - 580px))}header a{font:800 24px "Baloo 2",sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center}
+button,.btn{font:700 17px/1.25 Andika,sans-serif;min-height:48px;padding:10px 18px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.sun{background:var(--sun);color:#1d1738}.go{background:var(--jac);color:#fff}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px #1d1738}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.stack{display:grid;gap:14px;align-content:start}
+.hero{background:#cfe6f5;position:relative;overflow:hidden;color:#1d1738}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;min-height:460px}
+.board{background:#24453a;color:#fff;border:10px solid #8a5a32;border-radius:10px;padding:18px;display:grid;gap:10px;box-shadow:0 8px 0 #0003}
+.board button{background:#ffffff1c;color:#fff;justify-content:flex-start;text-align:left;width:100%}.board .ok{background:#ffd15c;color:#1d1738}.board .no{background:#7c2a22}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px;margin-top:14px}
+.sub{background:var(--soft);border-radius:16px;padding:16px;text-decoration:none;display:grid;gap:6px;align-content:space-between;min-height:118px}.sub:hover{background:var(--sun);color:#1d1738}.sub small{font-size:15px}
+.bar{height:12px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--jac2)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;border-top:2px solid var(--line);align-items:center}.top .bar{grid-column:1/-1}
+.opts{display:grid;gap:10px;margin-top:16px}.opts button{justify-content:flex-start;text-align:left;width:100%;border:3px solid transparent;font-weight:400}.opts button[aria-pressed=true]{border-color:var(--jac2)}
+.opts .ok{border-color:var(--ok);font-weight:700}.opts .no{border-color:var(--no)}
+.why{border-radius:14px;background:var(--soft);padding:16px;margin-top:16px;display:grid;gap:8px}
+.q{font-size:clamp(20px,3vw,25px);line-height:1.4;font-weight:700}.quiz{max-width:760px;margin:auto}
+select{font:17px Andika,sans-serif;min-height:48px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}label{font-weight:700;display:grid;gap:6px}
+.g{color:var(--ok);font-weight:700}.b{color:var(--no);font-weight:700}
+footer{background:#1d1738;color:#e6e0ff;font-size:15px}footer .in{display:grid;gap:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+ul{margin:0;padding-left:22px;display:grid;gap:8px;max-width:66ch}.papers a{display:inline-block;padding:6px 0}@media(min-width:761px){.quiz .stack,.two>.stack{gap:16px}}
+</style></head><body>
+<header><a href="#home">Phunziro</a><span id="score"></span></header>
+<main id="main"></main>
+<footer class="band"><div class="in"><p>Phunziro is free and asks for no name, phone number or email. Your scores stay in this browser.</p><p>The questions were written for this site. They are not copied from past papers, and Cambridge has not checked or approved them. Use them with your school books and your teacher.</p></div></footer>
+<script src="questions.js"></script><script src="more1.js"></script><script src="more2.js"></script><script src="more3.js"></script><script src="maths.js"></script><script src="papers.js"></script>
+<script>
+{
+const $ = q => document.querySelector(q), KEY = 'phunziro.v1';
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const mix = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
+let S = { t: {}, wrong: [], known: {}, mocks: {} }, Z = null, tick = 0, spot = null;
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const tally = id => BANK[id].topics.map((_, i) => (S.t[id] || {})[i] || [0, 0]);
+const sum = l => l.reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
+
+/* One question ready to show: answers shuffled, with the place of the right one. */
+const ready = (id, q) => { const o = mix(q.slice(2, 6)); return { id, k: (BANK[id].q || []).indexOf(q), t: q[0], q: q[1], o, a: o.indexOf(q[2]), e: q[6], pick: -1 }; };
+function draw(id, topic, n) {
+  const b = BANK[id], fit = l => topic < 0 ? l : l.filter(x => x[0] === topic);
+  const made = b.make ? fit(b.make) : [], known = S.known[id] || [], out = [], seen = new Set();
+  /* Questions not yet answered correctly come first, so practice always moves on. */
+  const kept = mix(b.q ? fit(b.q) : []).sort((x, y) => known.includes(b.q.indexOf(x)) - known.includes(b.q.indexOf(y)));
+  const want = !b.q ? n : made.length ? Math.max(n - kept.length, Math.round(n * .3)) : 0; let pool = [];
+  for (let k = 0; out.length < want && k < 600; k++) { if (!pool.length) pool = mix(made); const q = MATHS.make(pool.pop()); if (q && !seen.has(q[1])) { seen.add(q[1]); out.push(ready(id, q)); } }
+  out.push(...kept.slice(0, n - out.length).map(q => ready(id, q)));
+  return mix(out);
+}
+function mark(x) {
+  const t = S.t[x.id] ||= {}, r = t[x.t] ||= [0, 0], ok = x.pick === x.a; r[1]++; if (ok) r[0]++;
+  if (x.k >= 0) { const l = (S.known[x.id] ||= []).filter(k => k !== x.k); if (ok) l.push(x.k); S.known[x.id] = l; }
+  S.wrong = S.wrong.filter(w => w.q !== x.q); if (!ok) S.wrong = [{ ...x, pick: -1 }, ...S.wrong].slice(0, 60);
+  save(); head();
+}
+const size = b => !b.q ? 'New questions every time' : b.q.length + ' questions' + (b.make ? ' and calculations' : '');
+const head = () => { const n = sum(Object.keys(BANK).flatMap(tally)); $('#score').textContent = n[1] ? n[0] + ' right of ' + n[1] : ''; };
+
+const blob = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const SCENE = `<svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="1200" height="560" fill="#cfe6f5"/><circle cx="1010" cy="110" r="54" fill="#ffd15c"/>
+<path d="M0 370L150 300 250 330 400 220 520 300 640 260 800 340 960 290 1200 360V560H0Z" fill="#9fb9dc"/><path d="M0 410Q300 340 620 400T1200 380V560H0Z" fill="#8bb174"/>
+<g transform="translate(700 300)"><path d="M0 60H400V190H0Z" fill="#b5532f"/><path d="M0 60H400V84H0Z" fill="#8f3d20"/><path d="M-24 64L20 0H380L424 64Z" fill="#c9d1da"/><path d="M-24 64L-12 46H412L424 64Z" fill="#98a3b0"/>${[40, 130, 290].map(x => `<rect x="${x}" y="100" width="62" height="46" fill="#24304a"/><path d="M${x + 31} 100v46M${x} 123h62" stroke="#f1e2c8" stroke-width="5"/>`).join('')}<rect x="218" y="100" width="48" height="90" fill="#3f6b8f"/></g>
+<path d="M0 490Q400 450 1200 486V560H0Z" fill="#c4623a"/><path d="M880 487H980L1100 560H820Z" fill="#dd8558"/>
+<path d="M236 520Q262 400 214 300L250 290Q262 350 282 372 300 330 344 300L362 318Q306 372 304 420 300 480 330 520Z" fill="#5c4033"/>
+${[[90, 230, 78], [190, 160, 96], [310, 150, 104], [420, 220, 86], [250, 240, 90], [370, 280, 62], [130, 290, 56]].map(b => blob(b[0], b[1], b[2], '#7463cf')).join('')}${[[80, 205, 56], [180, 130, 72], [300, 116, 78], [410, 190, 60], [240, 210, 62]].map(b => blob(b[0], b[1], b[2], '#9a8be8')).join('')}${[[170, 105, 34], [290, 88, 38], [395, 168, 28], [70, 185, 26]].map(b => blob(b[0], b[1], b[2], '#c1b6f7')).join('')}
+${Array.from({ length: 46 }, (_, i) => `<ellipse cx="${60 + (i * 97) % 470}" cy="${492 + (i * 31) % 58}" rx="6" ry="3" fill="#9a8be8"/>`).join('')}</svg>`;
+
+function home() {
+  if (!spot) { const id = mix(['mwgeo', 'mwhist', 'bio', 'phys', 'csci'])[0]; spot = draw(id, -1, 1)[0]; }
+  const all = Object.entries(BANK), groups = ['Malawi', 'Cambridge IGCSE', 'Cambridge Checkpoint'], note = { Malawi: 'Know your own country.', 'Cambridge IGCSE': 'Practice by syllabus topic, for ages 14 to 16.', 'Cambridge Checkpoint': 'For lower secondary, ages 11 to 14.' };
+  $('#main').innerHTML = `<section class="hero">${SCENE}<div class="band in"><div class="board" id="spot"></div><div></div></div></section>
+  <section class="band"><h1>Pick a subject and start</h1>${groups.map(g => `<div style="margin-top:28px"><h2>${g}</h2><p>${note[g]}</p><div class="subs">${all.filter(([, b]) => b.group === g).map(([id, b]) => { const n = sum(tally(id)); return `<a class="sub" href="#${id}"><h3>${b.short}</h3><small>${n[1] ? n[0] + ' right of ' + n[1] : size(b) + (b.code ? ', syllabus ' + b.code : '')}</small></a>`; }).join('')}</div></div>`).join('')}
+  <div style="margin-top:32px" class="stack"><h2>Get ready for the exam</h2><p>Practise a little each day, sit a mock test, then try a real paper from Cambridge.</p><div class="row"><a class="btn go" href="#ready">Exam tips and real papers</a></div></div>
+  ${S.wrong.length ? `<div style="margin-top:32px" class="stack"><h2>Fix your mistakes</h2><p>You have ${S.wrong.length} question${S.wrong.length > 1 ? 's' : ''} to try again.</p><div><button class="go" id="redo">Try them again</button></div></div>` : ''}</section>`;
+  const paint = () => { const x = spot, d = x.pick >= 0; $('#spot').innerHTML = `<h3>Warm up: ${esc(BANK[x.id].short)}</h3><p>${esc(x.q)}</p>${x.o.map((o, i) => `<button data-i="${i}" class="${d && i === x.a ? 'ok' : d && i === x.pick ? 'no' : ''}" ${d ? 'disabled' : ''}>${esc(o)}</button>`).join('')}${d ? `<p role="status"><b>${x.pick === x.a ? 'Correct.' : 'Not quite.'}</b> ${esc(x.e)}</p><button id="more" class="ok" style="justify-content:center">Another one</button>` : ''}`;
+    $('#spot').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { x.pick = +b.dataset.i; mark(x); paint(); }); const m = $('#more'); if (m) m.onclick = () => { spot = null; const y = scrollY; home(); scrollTo(0, y); }; };
+  paint(); const r = $('#redo'); if (r) r.onclick = () => begin({ id: null, name: 'Your mistakes', list: S.wrong.slice(0, 10).map(w => ({ ...w, pick: -1 })) });
+}
+function subject(id) {
+  const b = BANK[id], t = tally(id), m = (S.mocks[id] || []).slice(-6), got = (S.known[id] || []).length;
+  $('#main').innerHTML = `<section class="band"><div class="two"><div class="stack"><h1>${b.name}</h1><p>${b.code ? 'Follows the topics of Cambridge IGCSE syllabus ' + b.code + '.' : b.group === 'Malawi' ? 'Land, people and the past.' : 'For the Cambridge Lower Secondary Checkpoint.'}${b.make ? ' The numbers change every time, so you can practise as often as you like. Keep a pencil and paper ready.' : ''}</p>
+  <label for="topic">Topic<select id="topic"><option value="-1">All topics</option>${b.topics.map((n, i) => `<option value="${i}">${n}</option>`).join('')}</select></label>
+  <div class="row"><button class="go" id="prac">Practise</button><button class="sun" id="mock">Mock test: 20 questions, 20 minutes</button>${id === 'bio' || id === 'phys' ? '<button class="sun" id="full">Full paper: 40 questions, 45 minutes</button>' : ''}</div><p style="color:var(--dim)">Practice shows the answer after each question. A mock test covers all topics and marks you at the end.${id === 'bio' || id === 'phys' ? ' The full paper is the same length as the Cambridge multiple-choice paper.' : ''}</p>${m.length ? `<div class="why"><b>Your mock tests</b><p>${m.map(x => x[0] + ' of ' + x[1]).join(', ')}</p><p>${m.length > 1 && m[m.length - 1][0] / m[m.length - 1][1] > m[0][0] / m[0][1] ? 'You are improving. Keep going.' : 'Every test shows you what to work on next.'}</p></div>` : ''}${papers(b.group === 'Cambridge Checkpoint' ? 'check' : id)}</div>
+  <div><h2>Your progress</h2>${b.q ? `<p>You have answered ${got} of the ${b.q.length} questions correctly.</p>` : ''}${b.topics.map((n, i) => `<div class="top"><span>${n}</span><span>${t[i][1] ? t[i][0] + ' of ' + t[i][1] : 'Not tried'}</span><div class="bar"><i style="width:${t[i][1] ? t[i][0] / t[i][1] * 100 : 0}%"></i></div></div>`).join('')}</div></div></section>`;
+  $('#prac').onclick = () => { const topic = +$('#topic').value; begin({ id, name: b.name, topic, list: draw(id, topic, 10) }); };
+  $('#mock').onclick = () => mock(id, 20, 20); const f = $('#full'); if (f) f.onclick = () => mock(id, 40, 45);
+}
+const mock = (id, n, mins) => begin({ id, name: BANK[id].name + ' mock test', list: draw(id, -1, n), mins, end: Date.now() + mins * 6e4 });
+const papers = id => { const p = PAPERS[id]; return !p ? '' : `<div class="stack papers"><h2>Real Cambridge papers</h2>${p.list.length ? `<p>These open on the Cambridge website. Try the paper first, then mark it with the mark scheme.</p><ul>${p.list.map(l => `<li><a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>, <a href="${l[2]}" target="_blank" rel="noopener">mark scheme</a></li>`).join('')}</ul>` : '<p>Cambridge shares sample Checkpoint papers on its website, and your school can get more.</p>'}<p><a href="${p.page}" target="_blank" rel="noopener">See all the papers Cambridge shares for this subject</a></p></div>`; };
+function tips() {
+  $('#main').innerHTML = `<section class="band"><div class="quiz stack"><h1>Get ready for the exam</h1><p>Confidence comes from practice. You do not need to know everything on day one.</p>
+  <h2>Before the exam</h2><ul><li>Study for 25 minutes, then rest for 5. Short, regular study beats one long night.</li><li>Close the book and try to remember. Testing yourself works better than reading again.</li><li>Go back to the questions you missed after a day, and again after a week.</li><li>Sit at least one paper with a clock and no notes, so that the real day feels familiar.</li><li>Pack your pens, ruler and calculator the night before, and sleep well.</li></ul>
+  <h2>In the exam room</h2><ul><li>Take three slow breaths before you start. Feeling nervous is normal.</li><li>Read each question twice and underline what it asks for.</li><li>Look at the marks. Three marks usually need three points or three steps.</li><li>Stuck? Leave it, do the next one, and come back.</li><li>In multiple choice, cross out the answers that must be wrong. Never leave one blank, because wrong answers do not lose marks.</li><li>In maths and science, write down your working and the units. You can earn marks even if the final answer is wrong.</li></ul>
+  <h2>What the question is asking you to do</h2><ul><li><b>State</b> or <b>name</b>: give a short answer with no explanation.</li><li><b>Describe</b>: say what happens or what you see.</li><li><b>Explain</b>: say why or how it happens. Use the word "because".</li><li><b>Compare</b>: say how things are alike and how they are different.</li><li><b>Calculate</b>: work it out and show your steps.</li><li><b>Suggest</b>: use what you know in a new situation.</li></ul>
+  <h2>Pick a subject to see its real papers</h2><div class="row">${['maths', 'bio', 'phys', 'igeo', 'ihist', 'cmath'].map(id => `<a class="btn" href="#${id}">${id === 'cmath' ? 'Checkpoint' : BANK[id].short}</a>`).join('')}</div></div></section>`;
+}
+function begin(z) { Z = { ...z, i: 0, done: false }; quiz(); scrollTo(0, 0); }
+function clock() { clearInterval(tick); if (!Z || !Z.end || Z.done) return; tick = setInterval(() => { const s = Math.max(0, Math.ceil((Z.end - Date.now()) / 1000)), e = $('#clock'); if (e) e.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' left'; if (!s) finish(); }, 500); }
+function quiz() {
+  if (Z.done) return result(); const x = Z.list[Z.i], test = !!Z.end, d = !test && x.pick >= 0, last = Z.i === Z.list.length - 1;
+  $('#main').innerHTML = `<section class="band"><div class="quiz"><div class="row" style="justify-content:space-between"><b>${esc(Z.name)}</b><span>${test ? '<b id="clock"></b>' : ''}</span></div><p style="margin:8px 0">Question ${Z.i + 1} of ${Z.list.length}, ${esc(BANK[x.id].topics[x.t])}</p><div class="bar"><i style="width:${(Z.i + (d ? 1 : 0)) / Z.list.length * 100}%"></i></div>
+  <p class="q" style="margin-top:20px" id="qq" tabindex="-1">${esc(x.q)}</p><div class="opts">${x.o.map((o, i) => `<button data-i="${i}" ${test ? `aria-pressed="${i === x.pick}"` : ''} class="${d && i === x.a ? 'ok' : d && i === x.pick ? 'no' : ''}" ${d ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+  ${d ? `<div class="why" role="status"><b class="${x.pick === x.a ? 'g' : 'b'}">${x.pick === x.a ? 'Correct' : 'The answer is ' + esc(x.o[x.a])}</b><p>${esc(x.e)}</p></div>` : ''}
+  <div class="row" style="margin-top:20px;justify-content:space-between">${test ? `<button id="back" ${Z.i ? '' : 'disabled style="opacity:.4"'}>Back</button>` : '<button id="stop">Stop</button>'}${test || d ? `<button class="go" id="next">${last ? (test ? 'Finish and mark' : 'See your score') : 'Next question'}</button>` : ''}</div></div></section>`;
+  $('#main').querySelectorAll('[data-i]').forEach(b => b.onclick = () => { x.pick = +b.dataset.i; if (!test) mark(x); quiz(); const n = $('#next'); if (n) n.focus({ preventScroll: true }); });
+  const on = (q, f) => { const e = $(q); if (e) e.onclick = f; };
+  on('#next', () => { if (last) return finish(); Z.i++; quiz(); scrollTo(0, 0); $('#qq').focus({ preventScroll: true }); }); on('#back', () => { Z.i--; quiz(); }); on('#stop', () => { Z = null; route(); }); clock();
+}
+function finish() { clearInterval(tick); if (!Z || Z.done) return; if (Z.end) { Z.list.forEach(mark); (S.mocks[Z.id] ||= []).push([Z.list.filter(x => x.pick === x.a).length, Z.list.length]); save(); } Z.done = true; result(); scrollTo(0, 0); }
+function result() {
+  const n = Z.list.length, g = Z.list.filter(x => x.pick === x.a).length, bad = Z.list.filter(x => x.pick !== x.a), p = g / n;
+  $('#main').innerHTML = `<section class="band"><div class="quiz stack"><h1>${g} out of ${n}</h1><p>${p === 1 ? 'Full marks. Try a different topic next.' : p >= .7 ? 'Good work. Read the ones you missed below.' : 'Every question you miss now is one you can get right in the exam. Read the answers below, then try them again.'}</p><div class="row"><button class="go" id="again">${Z.id ? 'Try new questions' : 'Back to subjects'}</button>${bad.length ? '<button class="sun" id="fix">Try the ones I missed</button>' : ''}<a class="btn" href="#home" id="all">All subjects</a></div>
+  ${bad.map(x => `<div class="why"><b>${esc(x.q)}</b><span class="b">${x.pick < 0 ? 'No answer given' : 'You chose ' + esc(x.o[x.pick])}</span><span class="g">Answer: ${esc(x.o[x.a])}</span><p>${esc(x.e)}</p></div>`).join('')}</div></section>`;
+  $('#again').onclick = () => { const id = Z.id; if (!id) { Z = null; return route(); } Z.end ? mock(id, Z.list.length, Z.mins) : begin({ id, name: Z.name, list: draw(id, Z.topic ?? -1, 10), topic: Z.topic }); };
+  const f = $('#fix'); if (f) f.onclick = () => begin({ id: Z.id, name: 'The ones you missed', list: mix(bad).map(x => ({ ...x, pick: -1 })) }); $('#all').onclick = () => { Z = null; if (/^#?(home)?$/.test(location.hash)) route(); };
+}
+function route() { clearInterval(tick); const h = location.hash.slice(1); head(); if (Z) return quiz(); if (BANK[h]) subject(h); else if (h === 'ready') tips(); else home(); scrollTo(0, 0); }
+addEventListener('hashchange', () => { Z = null; route(); });
+const hot = window.claude?.hot, start = d => { if (d && d.Z) Z = d.Z; route(); };
+hot?.snapshot?.(() => ({ Z })); if ('serviceWorker' in navigator && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (hot?.ready) hot.ready(start); else start(hot?.data ?? {});
+}
+</script></body></html>
